@@ -1,0 +1,47 @@
+#Archivo de configuración que sirve para: Saber de donde se descargan los datos (los archivos parquet)
+#En que carpeta guardarlos y en que base de datos guardar las tablas finales.
+#Archivo de configuración consumido por la carpeta src
+project:
+  name: etl_databricks_parquet_G2
+  environment: databricks
+
+databricks:
+  catalog: workspace
+  schema: nyc_taxi_etl
+  volume_base_path: /Volumes/workspace/nyc_taxi_etl/etl_data
+
+tables:
+  audit_file_inventory: audit_file_inventory
+
+paths:
+  raw: raw
+  bronze: bronze
+  silver: silver
+  gold: gold
+  quarantine: quarantine
+  audit: audit
+
+extraction:
+  valid_extensions: [".parquet"]
+  fail_on_corrupt_file: false
+  nyc_tlc_base_url: "https://d37ci6vzurychx.cloudfront.net/trip-data"
+  nyc_tlc_files:
+    # 8 archivos Yellow (2023 + históricos 2020-2022 exigidos en Sección 2 del PDF)
+    - {service: yellow, year: 2023, month: 1, filename: "yellow_tripdata_2023-01.parquet"}
+    - {service: yellow, year: 2023, month: 2, filename: "yellow_tripdata_2023-02.parquet"}
+    - {service: yellow, year: 2023, month: 3, filename: "yellow_tripdata_2023-03.parquet"}
+    - {service: yellow, year: 2023, month: 4, filename: "yellow_tripdata_2023-04.parquet"}
+    - {service: yellow, year: 2022, month: 1, filename: "yellow_tripdata_2022-01.parquet"}
+    - {service: yellow, year: 2022, month: 2, filename: "yellow_tripdata_2022-02.parquet"}
+    - {service: yellow, year: 2021, month: 1, filename: "yellow_tripdata_2021-01.parquet"}
+    - {service: yellow, year: 2020, month: 1, filename: "yellow_tripdata_2020-01.parquet"}
+    # 2 archivos Green
+    - {service: green, year: 2023, month: 1, filename: "green_tripdata_2023-01.parquet"}
+    - {service: green, year: 2023, month: 2, filename: "green_tripdata_2023-02.parquet"}
+    # 1 archivo FHVHV
+    - {service: fhvhv, year: 2023, month: 1, filename: "fhvhv_tripdata_2023-01.parquet"}
+
+  parquet_testing:
+    github_api_url: "https://api.github.com/repos/apache/parquet-testing/contents/bad_data"
+    max_bad_files: 6
+    create_empty_test_file: true   # Crea un archivo de 0 bytes controlado para probar regla E02

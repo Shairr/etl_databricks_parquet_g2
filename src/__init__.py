@@ -1,0 +1,1 @@
+"""Paquete principal del pipeline ETL distribuido (PySpark / Databricks)."""
