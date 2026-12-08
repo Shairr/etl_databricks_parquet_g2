@@ -1,0 +1,31 @@
+{
+  "service_type": "fhvhv",
+  "description": "Esquema esperado de referencia para archivos Parquet de FHVHV (Uber/Lyft - NYC TLC).",
+  "critical_columns": ["pickup_datetime", "dropoff_datetime", "base_passenger_fare"],
+  "columns": {
+    "hvfhs_license_num": "string",
+    "dispatching_base_num": "string",
+    "originating_base_num": "string",
+    "request_datetime": "timestamp",
+    "on_scene_datetime": "timestamp",
+    "pickup_datetime": "timestamp",
+    "dropoff_datetime": "timestamp",
+    "PULocationID": "bigint",
+    "DOLocationID": "bigint",
+    "trip_miles": "double",
+    "trip_time": "bigint",
+    "base_passenger_fare": "double",
+    "tolls": "double",
+    "bcf": "double",
+    "sales_tax": "double",
+    "congestion_surcharge": "double",
+    "airport_fee": "double",
+    "tips": "double",
+    "driver_pay": "double",
+    "shared_request_flag": "string",
+    "shared_match_flag": "string",
+    "access_a_ride_flag": "string",
+    "wav_request_flag": "string",
+    "wav_match_flag": "string"
+  }
+}

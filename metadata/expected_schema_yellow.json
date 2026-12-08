@@ -1,0 +1,26 @@
+{
+  "service_type": "yellow",
+  "description": "Esquema esperado de referencia para archivos Parquet de Yellow Taxi (NYC TLC).",
+  "critical_columns": ["tpep_pickup_datetime", "tpep_dropoff_datetime", "total_amount"],
+  "columns": {
+    "VendorID": "bigint",
+    "tpep_pickup_datetime": "timestamp",
+    "tpep_dropoff_datetime": "timestamp",
+    "passenger_count": "double",
+    "trip_distance": "double",
+    "RatecodeID": "double",
+    "store_and_fwd_flag": "string",
+    "PULocationID": "bigint",
+    "DOLocationID": "bigint",
+    "payment_type": "bigint",
+    "fare_amount": "double",
+    "extra": "double",
+    "mta_tax": "double",
+    "tip_amount": "double",
+    "tolls_amount": "double",
+    "improvement_surcharge": "double",
+    "total_amount": "double",
+    "congestion_surcharge": "double",
+    "airport_fee": "double"
+  }
+}

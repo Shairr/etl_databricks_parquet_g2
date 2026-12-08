@@ -1,0 +1,27 @@
+{
+  "service_type": "green",
+  "description": "Esquema esperado de referencia para archivos Parquet de Green Taxi (NYC TLC).",
+  "critical_columns": ["lpep_pickup_datetime", "lpep_dropoff_datetime", "total_amount"],
+  "columns": {
+    "VendorID": "bigint",
+    "lpep_pickup_datetime": "timestamp",
+    "lpep_dropoff_datetime": "timestamp",
+    "store_and_fwd_flag": "string",
+    "RatecodeID": "double",
+    "PULocationID": "bigint",
+    "DOLocationID": "bigint",
+    "passenger_count": "double",
+    "trip_distance": "double",
+    "fare_amount": "double",
+    "extra": "double",
+    "mta_tax": "double",
+    "tip_amount": "double",
+    "tolls_amount": "double",
+    "ehail_fee": "double",
+    "improvement_surcharge": "double",
+    "total_amount": "double",
+    "payment_type": "double",
+    "trip_type": "double",
+    "congestion_surcharge": "double"
+  }
+}

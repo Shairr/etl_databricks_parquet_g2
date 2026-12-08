@@ -12,6 +12,8 @@ databricks:
 
 tables:
   audit_file_inventory: audit_file_inventory
+  audit_schema_diagnosis: audit_schema_diagnosis
+  bronze_trips_reconstructed: bronze_trips_reconstructed
 
 paths:
   raw: raw
