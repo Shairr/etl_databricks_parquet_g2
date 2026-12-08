@@ -22,6 +22,7 @@ paths:
   audit: audit
 
 extraction:
+  download_from_internet: false   # false en Databricks Serverless (sin salida a internet)
   valid_extensions: [".parquet"]
   fail_on_corrupt_file: false
   nyc_tlc_base_url: "https://d37ci6vzurychx.cloudfront.net/trip-data"

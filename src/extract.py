@@ -411,9 +411,15 @@ def write_quarantine_and_manifest(
 #           guardado Delta idempotente -> cuarentena y manifiesto.
 # ******************************************************************************
 def run_phase1_extraction(
-    spark: SparkSession, config: Dict[str, Any], process_id: str
+       spark: SparkSession, config: Dict[str, Any], process_id: str
 ) -> Tuple[DataFrame, Dict[str, Any]]:
-    download_stats = download_raw_datasets(config)
+    if config["extraction"].get("download_from_internet", False):
+        download_stats = download_raw_datasets(config)
+    else:
+        ensure_lakehouse_directories(config)
+        download_stats = {"downloaded": 0, "skipped": 0, "mode": "preloaded_in_volume"}
+        logger.info("Modo sin descarga remota: leyendo archivos precargados en raw/.")
+
     raw_files = discover_raw_files(config)
 
     inventory_records: List[Dict[str, Any]] = []
