@@ -14,6 +14,8 @@ tables:
   audit_file_inventory: audit_file_inventory
   audit_schema_diagnosis: audit_schema_diagnosis
   bronze_trips_reconstructed: bronze_trips_reconstructed
+  silver_trips_transformed: silver_trips_transformed
+  quarantine_transform_rejected: quarantine_transform_rejected
 
 paths:
   raw: raw
@@ -48,3 +50,58 @@ extraction:
     github_api_url: "https://api.github.com/repos/apache/parquet-testing/contents/bad_data"
     max_bad_files: 6
     create_empty_test_file: true   # Crea un archivo de 0 bytes controlado para probar regla E02
+
+phase3_recovery:
+  enable_selective_column_recovery: true
+  partial_cast_loss_threshold: 1
+  unsupported_format_keywords:
+    - "unsupported"
+    - "notimplemented"
+    - "flba"
+    - "fixed_len_byte_array"
+    - "delta_byte_array"
+    - "codec"
+    - "compression"
+    - "not a parquet file"
+    - "magic number"
+  corrupt_metadata_keywords:
+    - "parquetdecodingexception"
+    - "corrupt"
+    - "footer"
+    - "metadata"
+    - "thrift"
+    - "tprotocolexception"
+    - "eofexception"
+    - "invalid"
+    - "negative"
+    - "out of bounds"
+    - "cannot read"
+
+phase4_transformations:
+  monetary_decimal_scale: 2
+  max_trip_duration_minutes: 480.0
+  max_average_speed_mph: 100.0
+  max_tip_percentage: 100.0
+  airport_location_ids: [1, 132, 138]   # 1=Newark (EWR), 132=JFK, 138=LaGuardia (LGA)
+  max_records_per_file: 1000000         # Control de archivos pequenos en escritura Delta Silver
+  quarantine_output_partitions: 4       # Control de archivos de salida en tabla de rechazos
+  dedup_key_columns:
+    - service_type
+    - vendor_id
+    - pickup_datetime
+    - dropoff_datetime
+    - pickup_location_id
+    - dropoff_location_id
+    - trip_distance
+    - fare_amount
+    - tip_amount
+    - total_amount
+  monetary_columns:
+    - fare_amount
+    - extra_amount
+    - mta_tax
+    - tip_amount
+    - tolls_amount
+    - total_amount
+    - congestion_surcharge
+    - airport_fee
