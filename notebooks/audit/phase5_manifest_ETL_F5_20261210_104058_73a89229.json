@@ -1,0 +1,12 @@
+{
+  "process_id": "ETL_F5_20261210_104058_73a89229",
+  "executed_utc": "2026-12-10T10:40:58.513149+00:00",
+  "bronze_records": 44502927,
+  "silver_validated_records": 43892885,
+  "quality_rejected_records": 610042,
+  "reconciliation_exact": true,
+  "global_quality_percentage": 98.63,
+  "silver_validated_table": "workspace.nyc_taxi_etl.silver_trips_validated",
+  "rejected_table": "workspace.nyc_taxi_etl.quality_rejected_records",
+  "metrics_table": "workspace.nyc_taxi_etl.quality_metrics_summary"
+}

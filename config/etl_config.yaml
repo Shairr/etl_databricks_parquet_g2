@@ -117,3 +117,10 @@ phase4_transformations:
     max_records_per_file: 1000000
     rejected_coalesce_partitions: 8
     summary_coalesce_partitions: 1
+
+
+  phase6_gold:
+    max_records_per_file: 1000000
+    daily_revenue_coalesce: 2
+    location_perf_coalesce: 4
+    audit_volume_dir: "/Volumes/workspace/nyc_taxi_etl/etl_data/audit"
