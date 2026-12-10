@@ -17,6 +17,12 @@ tables:
   silver_trips_transformed: silver_trips_transformed
   quarantine_transform_rejected: quarantine_transform_rejected
 
+
+#tablas de claves
+  silver_trips_validated: "silver_trips_validated"
+  quality_rejected_records: "quality_rejected_records"
+  quality_metrics_summary: "quality_metrics_summary"
+
 paths:
   raw: raw
   bronze: bronze
@@ -105,3 +111,9 @@ phase4_transformations:
     - total_amount
     - congestion_surcharge
     - airport_fee
+
+  phase5_quality:
+    rules_file: "metadata/business_rules.json"
+    max_records_per_file: 1000000
+    rejected_coalesce_partitions: 8
+    summary_coalesce_partitions: 1
