@@ -1,0 +1,60 @@
+{
+  "version": "1.0",
+  "stage": "FASE_5_CALIDAD",
+  "critical_not_null_columns": [
+    "trip_id",
+    "service_type",
+    "pickup_datetime",
+    "dropoff_datetime",
+    "pickup_location_id",
+    "dropoff_location_id",
+    "fare_amount",
+    "total_amount",
+    "trip_distance"
+  ],
+  "valid_services": ["yellow", "green", "fhvhv"],
+  "thresholds": {
+    "min_trip_distance": 0.0,
+    "max_trip_distance": 500.0,
+    "min_duration_minutes": 0.0,
+    "max_duration_minutes": 480.0,
+    "min_total_amount": 0.0,
+    "max_total_amount": 10000.0,
+    "max_average_speed_mph": 100.0,
+    "max_tip_percentage": 100.0
+  },
+  "rules": {
+    "Q01_NULL_CRITICAL": {
+      "technical_reason": "Valor NULL en campo critico obligatorio",
+      "business_reason": "Registro incompleto no apto para analitica ni facturacion"
+    },
+    "Q02_INVALID_PARTITION_INTEGRITY": {
+      "technical_reason": "service_type invalido o year/month nulos",
+      "business_reason": "Inconsistencia de particion que rompe el linaje del Lakehouse"
+    },
+    "Q03_INVALID_DATE_RANGE": {
+      "technical_reason": "pickup_datetime > dropoff_datetime o pickup_datetime > current_timestamp()",
+      "business_reason": "Cronologia imposible de viaje"
+    },
+    "Q04_PARTITION_DATE_MISMATCH": {
+      "technical_reason": "year(pickup_datetime) != year o month(pickup_datetime) != month",
+      "business_reason": "Fecha del viaje no corresponde al periodo historico del archivo fuente"
+    },
+    "Q05_INVALID_DISTANCE": {
+      "technical_reason": "trip_distance <= 0 o trip_distance > 500 millas",
+      "business_reason": "Distancia nula o fisicamente irreal para un viaje urbano"
+    },
+    "Q06_INVALID_DURATION": {
+      "technical_reason": "trip_duration_minutes <= 0 o > 480 minutos",
+      "business_reason": "Duracion nula o superior a 8 horas continuas"
+    },
+    "Q07_INVALID_AMOUNT": {
+      "technical_reason": "total_amount <= 0 o total_amount > 10000 USD",
+      "business_reason": "Cobro nulo o monto extremo fuera de rango operativo"
+    },
+    "Q08_OUTLIER_SPEED_OR_TIP": {
+      "technical_reason": "average_speed_mph > 100 mph o tip_percentage > 100%",
+      "business_reason": "Valor atipico que distorsiona promedios analiticos en capa Gold"
+    }
+  }
+}
