@@ -23,6 +23,7 @@ metadata/                     Contratos JSON: esquemas esperados, esquema canón
 src/                          Lógica del pipeline (utils, extract, schema_recovery,
                               transformations, quality_rules, load)
 notebooks/                    01 a 04: orquestan cada fase y verifican sus resultados
+                              05: reporte de calidad y conclusiones (solo lectura)
 download_local_raw.py         Descarga local de los 18 archivos de entrada
 ```
 
@@ -96,6 +97,7 @@ Abre cada notebook de `notebooks/`, conéctalo al cómputo **Serverless** y haz 
 | 2 | `02_diagnostico_reconstruccion` | `FASE 2 APROBADA` y `FASE 3 APROBADA` | `audit_schema_diagnosis`, `bronze_trips_reconstructed` |
 | 3 | `03_transformacion_validacion` | `FASE 4 APROBADA` y `FASE 5 APROBADA` | `silver_trips_transformed`, `quarantine_transform_rejected`, `silver_trips_validated`, `quality_rejected_records`, `quality_metrics_summary` |
 | 4 | `04_carga_base_datos` | Fases 6 y 7 con las 6 tablas en `LOADED_OK` | `gold_trips_clean`, `gold_daily_revenue`, `gold_location_performance`, `audit_load_verification` |
+| 5 | `05_reporte_calidad_conclusiones` | `REPORTE APROBADO` | Ninguna: solo lee las anteriores |
 
 Al terminar, **Catalog → workspace → nyc_taxi_etl → Tables** debe mostrar 12 tablas. Los reportes de cuarentena y los manifiestos JSON de cada corrida quedan en las carpetas `quarantine/` y `audit/` del Volume.
 
